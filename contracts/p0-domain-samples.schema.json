@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P0 合成领域样例",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sample_set_version", "status", "core_fields", "samples"],
+  "properties": {
+    "sample_set_version": {"const": "p0-draft-0.1"},
+    "status": {"const": "synthetic_design_samples_schema_validated"},
+    "core_fields": {
+      "const": ["sample_id", "domain", "entity_id", "revision", "dependencies", "timebase", "domain_extension"]
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/sample"}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]+$"},
+    "vector3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sample_id", "domain", "entity_id", "revision", "dependencies", "timebase", "domain_extension"],
+      "properties": {
+        "sample_id": {"$ref": "#/$defs/id"},
+        "domain": {"enum": ["three_d_object", "two_d_primitive", "image_layer", "timeline_clip"]},
+        "entity_id": {"$ref": "#/$defs/id"},
+        "revision": {"type": "integer", "minimum": 1},
+        "dependencies": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "timebase": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["unit", "frame_rate_num", "frame_rate_den"],
+              "properties": {
+                "unit": {"const": "s"},
+                "frame_rate_num": {"type": "integer", "minimum": 1},
+                "frame_rate_den": {"type": "integer", "minimum": 1}
+              }
+            }
+          ]
+        },
+        "domain_extension": {"type": "object"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"domain": {"const": "three_d_object"}}, "required": ["domain"]},
+          "then": {
+            "properties": {
+              "timebase": {"type": "null"},
+              "domain_extension": {
+                "type": "object", "additionalProperties": false, "required": ["geometry", "transform"],
+                "properties": {
+                  "geometry": {
+                    "type": "object", "additionalProperties": false, "required": ["primitive", "dimensions"],
+                    "properties": {"primitive": {"const": "cube"}, "dimensions": {"$ref": "#/$defs/length3"}}
+                  },
+                  "transform": {
+                    "type": "object", "additionalProperties": false, "required": ["position", "rotation", "scale"],
+                    "properties": {
+                      "position": {"$ref": "#/$defs/measure3m"},
+                      "rotation": {"$ref": "#/$defs/measure3deg"},
+                      "scale": {"$ref": "#/$defs/measure3ratio"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"domain": {"const": "two_d_primitive"}}, "required": ["domain"]},
+          "then": {
+            "properties": {
+              "timebase": {"type": "null"},
+              "domain_extension": {
+                "type": "object", "additionalProperties": false,
+                "required": ["primitive", "coordinate_unit", "layer", "vertices", "layer_id"],
+                "properties": {
+                  "primitive": {"const": "closed_polyline"}, "coordinate_unit": {"const": "mm"},
+                  "layer": {
+                    "type": "object", "additionalProperties": false, "required": ["layer_id", "name"],
+                    "properties": {"layer_id": {"$ref": "#/$defs/id"}, "name": {"type": "string", "minLength": 1}}
+                  },
+                  "vertices": {
+                    "type": "array", "minItems": 3,
+                    "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+                  },
+                  "layer_id": {"$ref": "#/$defs/id"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"domain": {"const": "image_layer"}}, "required": ["domain"]},
+          "then": {
+            "properties": {
+              "timebase": {"type": "null"},
+              "domain_extension": {
+                "type": "object", "additionalProperties": false, "required": ["canvas", "assets", "layers"],
+                "properties": {
+                  "canvas": {
+                    "type": "object", "additionalProperties": false, "required": ["width", "height", "unit"],
+                    "properties": {"width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}, "unit": {"const": "px"}}
+                  },
+                  "assets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/asset"}},
+                  "layers": {
+                    "type": "array", "minItems": 1,
+                    "items": {
+                      "type": "object", "additionalProperties": false,
+                      "required": ["layer_id", "kind", "order", "opacity", "bounds"],
+                      "properties": {
+                        "layer_id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["raster", "text"]},
+                        "asset_id": {"$ref": "#/$defs/id"}, "text": {"type": "string"},
+                        "order": {"type": "integer", "minimum": 0}, "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+                        "bounds": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}
+                      },
+                      "oneOf": [
+                        {"properties": {"kind": {"const": "raster"}}, "required": ["asset_id"]},
+                        {"properties": {"kind": {"const": "text"}}, "required": ["text"]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"domain": {"const": "timeline_clip"}}, "required": ["domain"]},
+          "then": {
+            "properties": {
+              "timebase": {"type": "object"},
+              "domain_extension": {
+                "type": "object", "additionalProperties": false,
+                "required": ["track_id", "assets", "asset_id", "start_time", "source_in", "duration", "time_unit", "start_frame", "duration_frames"],
+                "properties": {
+                  "track_id": {"$ref": "#/$defs/id"}, "assets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/asset"}},
+                  "asset_id": {"$ref": "#/$defs/id"}, "start_time": {"type": "number", "minimum": 0},
+                  "source_in": {"type": "number", "minimum": 0}, "duration": {"type": "number", "exclusiveMinimum": 0},
+                  "time_unit": {"const": "s"}, "start_frame": {"type": "integer", "minimum": 0}, "duration_frames": {"type": "integer", "minimum": 1}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "length3": {
+      "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+      "properties": {"value": {"$ref": "#/$defs/vector3"}, "unit": {"const": "m"}}
+    },
+    "measure3m": {
+      "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+      "properties": {"value": {"$ref": "#/$defs/vector3"}, "unit": {"const": "m"}}
+    },
+    "measure3deg": {
+      "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+      "properties": {"value": {"$ref": "#/$defs/vector3"}, "unit": {"const": "deg"}}
+    },
+    "measure3ratio": {
+      "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+      "properties": {"value": {"$ref": "#/$defs/vector3"}, "unit": {"const": "ratio"}}
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false, "required": ["asset_id", "kind", "availability", "reference"],
+      "properties": {
+        "asset_id": {"$ref": "#/$defs/id"}, "kind": {"type": "string", "minLength": 1},
+        "availability": {"const": "synthetic_inline"}, "reference": {"type": "string", "pattern": "^synthetic://.+$"}
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "template_id": "unity.three_cube_row.v1",
+  "version": 1,
+  "app_family": "unity",
+  "title": "在场景中摆一行三个方块",
+  "goal": "在副本工程当前场景中创建三个方块，横向排开，把中间的方块重命名，并保存场景。",
+  "constraints": [
+    "只在隔离副本工程内执行，不碰原始工程",
+    "只使用白名单中的六个 unity 动作",
+    "运行前场景需已保存且无未结算变更",
+    "对象名固定为 TplRowLeft / TplRowCenter / TplRowRight"
+  ],
+  "resources": {
+    "scene": "Assets/Scenes/SampleScene.unity"
+  },
+  "teaching": {
+    "recipe": "recipe-transform-v1",
+    "must_use": [
+      "unity.object.create_primitive",
+      "unity.object.rename",
+      "unity.scene.save"
+    ],
+    "forbidden_alternatives": [
+      "unity.scene.reopen"
+    ],
+    "notes": "演示「创建—定位—命名—保存」的最小制作闭环；不得用重开场景掩盖未保存状态。"
+  },
+  "acceptance": [
+    {
+      "kind": "objects_present",
+      "objects": [
+        "TplRowLeft",
+        "TplRowCenterNamed",
+        "TplRowRight"
+      ]
+    },
+    {
+      "kind": "position",
+      "name": "TplRowCenterNamed",
+      "position": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "tolerance": 0.01
+    },
+    {
+      "kind": "scene_saved"
+    }
+  ],
+  "budget": {
+    "max_steps": 8,
+    "max_tool_calls": 40,
+    "max_retries": 1,
+    "max_seconds": 120
+  },
+  "steps": [
+    {
+      "step_id": "left",
+      "action": "unity.object.create_primitive",
+      "target": null,
+      "parameters": {
+        "primitive": "cube",
+        "name": "TplRowLeft",
+        "position": [
+          -1.0,
+          0.5,
+          0.0
+        ]
+      },
+      "expect": {
+        "objects": [
+          "TplRowLeft"
+        ]
+      }
+    },
+    {
+      "step_id": "center",
+      "action": "unity.object.create_primitive",
+      "target": null,
+      "parameters": {
+        "primitive": "cube",
+        "name": "TplRowCenter",
+        "position": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "expect": {
+        "objects": [
+          "TplRowCenter"
+        ]
+      },
+      "depends_on": [
+        "left"
+      ]
+    },
+    {
+      "step_id": "right",
+      "action": "unity.object.create_primitive",
+      "target": null,
+      "parameters": {
+        "primitive": "cube",
+        "name": "TplRowRight",
+        "position": [
+          1.0,
+          0.5,
+          0.0
+        ]
+      },
+      "expect": {
+        "objects": [
+          "TplRowRight"
+        ]
+      },
+      "depends_on": [
+        "center"
+      ]
+    },
+    {
+      "step_id": "rename-center",
+      "action": "unity.object.rename",
+      "target": "TplRowCenter",
+      "parameters": {
+        "name": "TplRowCenterNamed"
+      },
+      "expect": {
+        "objects": [
+          "TplRowCenterNamed"
+        ]
+      },
+      "depends_on": [
+        "center"
+      ]
+    },
+    {
+      "step_id": "save",
+      "action": "unity.scene.save",
+      "target": null,
+      "parameters": {
+        "scene_path": "Assets/Scenes/SampleScene.unity"
+      },
+      "expect": {
+        "scene_saved": true
+      },
+      "depends_on": [
+        "rename-center"
+      ]
+    }
+  ]
+}

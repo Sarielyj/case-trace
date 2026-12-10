@@ -1,0 +1,109 @@
+{
+  "template_id": "unity.recover_after_unknown.v1",
+  "version": 1,
+  "app_family": "unity",
+  "title": "响应不明时先对账再补做",
+  "goal": "创建一个标记方块并移动到目标位置；若某一步回执丢失，必须先读回状态对账，确认已生效就不再重复创建。",
+  "constraints": [
+    "只在隔离副本工程内执行",
+    "回执丢失不等于失败：判定只认状态读回",
+    "同名对象已存在时不得重复创建",
+    "允许一次安全重试，重试前必须先查对象"
+  ],
+  "resources": {
+    "scene": "Assets/Scenes/SampleScene.unity"
+  },
+  "teaching": {
+    "recipe": "recipe-transform-v1",
+    "must_use": [
+      "unity.object.create_primitive",
+      "unity.transform.set",
+      "unity.scene.save",
+      "unity.scene.reopen"
+    ],
+    "notes": "演示「结果不明」分支：对账优先、幂等重试、不把模型描述当验收；最后重开场景证明工程可重开。"
+  },
+  "acceptance": [
+    {
+      "kind": "objects_present",
+      "objects": [
+        "TplRecoverCube"
+      ]
+    },
+    {
+      "kind": "position",
+      "name": "TplRecoverCube",
+      "position": [
+        3.0,
+        1.0,
+        0.0
+      ],
+      "tolerance": 0.01
+    },
+    {
+      "kind": "scene_saved"
+    }
+  ],
+  "budget": {
+    "max_steps": 5,
+    "max_tool_calls": 30,
+    "max_retries": 1,
+    "max_seconds": 90
+  },
+  "steps": [
+    {
+      "step_id": "create",
+      "action": "unity.object.create_primitive",
+      "target": null,
+      "parameters": {
+        "primitive": "cube",
+        "name": "TplRecoverCube",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "step_id": "move",
+      "action": "unity.transform.set",
+      "target": "TplRecoverCube",
+      "parameters": {
+        "position": [
+          3.0,
+          1.0,
+          0.0
+        ]
+      },
+      "depends_on": [
+        "create"
+      ]
+    },
+    {
+      "step_id": "save",
+      "action": "unity.scene.save",
+      "target": null,
+      "parameters": {
+        "scene_path": "Assets/Scenes/SampleScene.unity"
+      },
+      "depends_on": [
+        "move"
+      ]
+    },
+    {
+      "step_id": "reopen",
+      "action": "unity.scene.reopen",
+      "target": null,
+      "parameters": {
+        "scene_resource_id": "Assets/Scenes/SampleScene.unity"
+      },
+      "expect": {
+        "scene_reopened": true
+      },
+      "depends_on": [
+        "save"
+      ]
+    }
+  ]
+}

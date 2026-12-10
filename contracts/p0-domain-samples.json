@@ -1,0 +1,144 @@
+{
+  "sample_set_version": "p0-draft-0.1",
+  "status": "synthetic_design_samples_schema_validated",
+  "core_fields": [
+    "sample_id",
+    "domain",
+    "entity_id",
+    "revision",
+    "dependencies",
+    "timebase",
+    "domain_extension"
+  ],
+  "samples": [
+    {
+      "sample_id": "p0.sample.three_d.cube.v1",
+      "domain": "three_d_object",
+      "entity_id": "p0.entity.three_d.cube01",
+      "revision": 1,
+      "dependencies": [],
+      "timebase": null,
+      "domain_extension": {
+        "geometry": {
+          "primitive": "cube",
+          "dimensions": {
+            "value": [1.0, 1.0, 1.0],
+            "unit": "m"
+          }
+        },
+        "transform": {
+          "position": {
+            "value": [1.25, 2.0, -0.75],
+            "unit": "m"
+          },
+          "rotation": {
+            "value": [0.0, 45.0, 0.0],
+            "unit": "deg"
+          },
+          "scale": {
+            "value": [1.5, 1.0, 0.5],
+            "unit": "ratio"
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "p0.sample.two_d.rectangle.v1",
+      "domain": "two_d_primitive",
+      "entity_id": "p0.entity.two_d.rectangle01",
+      "revision": 1,
+      "dependencies": [],
+      "timebase": null,
+      "domain_extension": {
+        "primitive": "closed_polyline",
+        "coordinate_unit": "mm",
+        "layer": {
+          "layer_id": "p0.layer.outline",
+          "name": "Outline"
+        },
+        "vertices": [
+          [0.0, 0.0],
+          [120.0, 0.0],
+          [120.0, 80.0],
+          [0.0, 80.0]
+        ],
+        "layer_id": "p0.layer.outline"
+      }
+    },
+    {
+      "sample_id": "p0.sample.image.layer-stack.v1",
+      "domain": "image_layer",
+      "entity_id": "p0.entity.image.document01",
+      "revision": 1,
+      "dependencies": [
+        "p0.asset.background01"
+      ],
+      "timebase": null,
+      "domain_extension": {
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "unit": "px"
+        },
+        "assets": [
+          {
+            "asset_id": "p0.asset.background01",
+            "kind": "raster",
+            "availability": "synthetic_inline",
+            "reference": "synthetic://p0/background01"
+          }
+        ],
+        "layers": [
+          {
+            "layer_id": "p0.layer.background",
+            "kind": "raster",
+            "asset_id": "p0.asset.background01",
+            "order": 0,
+            "opacity": 1.0,
+            "bounds": [0, 0, 1920, 1080]
+          },
+          {
+            "layer_id": "p0.layer.title",
+            "kind": "text",
+            "text": "P0 sample",
+            "order": 1,
+            "opacity": 1.0,
+            "bounds": [120, 100, 720, 220]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "p0.sample.timeline.title-clip.v1",
+      "domain": "timeline_clip",
+      "entity_id": "p0.entity.timeline.clip01",
+      "revision": 1,
+      "dependencies": [
+        "p0.asset.title01"
+      ],
+      "timebase": {
+        "unit": "s",
+        "frame_rate_num": 30,
+        "frame_rate_den": 1
+      },
+      "domain_extension": {
+        "track_id": "p0.track.video01",
+        "assets": [
+          {
+            "asset_id": "p0.asset.title01",
+            "kind": "title_graphic",
+            "availability": "synthetic_inline",
+            "reference": "synthetic://p0/title01"
+          }
+        ],
+        "asset_id": "p0.asset.title01",
+        "start_time": 1.5,
+        "source_in": 0.5,
+        "duration": 2.0,
+        "time_unit": "s",
+        "start_frame": 45,
+        "duration_frames": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "recipe_id": "unity.gui.gameplay_platform.v1",
+  "version": 1,
+  "app_family": "unity",
+  "title": "创建关卡平台方块",
+  "purpose": "练习在 Unity 编辑器中创建方块、命名关卡对象、保存场景，并重开确认对象已持久化。",
+  "compatible": {
+    "unity_version": "2022.3.62f3c1",
+    "ui_language": "zh-CN",
+    "display_scale": 1.5,
+    "resolution": "2560x1600",
+    "notes": "2026-11-16 按真机实测改正：本机 2560x1600、Windows 缩放 150%、Unity 2022.3.62f3c1 简体中文，窗口 2560x1550。字段坐标不写死在该文件里，而是放在标定档（calibration/unity-manual-test.json，source=manual）；菜单路径用「菜单→键盘焦点导航」，不依赖像素坐标。"
+  },
+  "verified_by": {
+    "kind": "not_verified",
+    "reference": ""
+  },
+  "preconditions": [
+    {
+      "id": "target_absent",
+      "kind": "objects_absent",
+      "objects": [
+        "GameplayPlatformDraft",
+        "GameplayPlatform"
+      ],
+      "description": "场景里不能已经有同名对象，否则改名与创建都无法证明是本次做的。"
+    },
+    {
+      "id": "scene_saved",
+      "kind": "scene_saved",
+      "description": "开始前场景必须是已保存状态，预演结束后才能用文件变化证明结果。"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "create",
+      "action": "unity.object.create_primitive",
+      "parameters": {
+        "primitive": "cube",
+        "name": "GameplayPlatformDraft",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "menu_path": [
+        "GameObject",
+        "3D Object",
+        "Cube"
+      ],
+      "depends_on": [],
+      "visibility": {
+        "entry": {
+          "required": true
+        },
+        "target": {
+          "required": true
+        },
+        "interaction": {
+          "required": true
+        },
+        "commit": {
+          "required": true
+        },
+        "result": {
+          "required": true
+        },
+        "readability": {
+          "required": true
+        }
+      },
+      "menu_fields": [
+        "game_object_menu",
+        "3d_object_item",
+        "cube_item"
+      ],
+      "visible_subactions": [
+        "click_menu",
+        "input_value",
+        "submit",
+        "read_back",
+        "show_result"
+      ]
+    },
+    {
+      "step_id": "rename",
+      "action": "unity.object.rename",
+      "target": "GameplayPlatformDraft",
+      "parameters": {
+        "name": "GameplayPlatform"
+      },
+      "menu_path": [
+        "Inspector"
+      ],
+      "visible_subactions": [
+        "select_object",
+        "input_value",
+        "submit",
+        "read_back",
+        "show_result"
+      ],
+      "depends_on": [
+        "create"
+      ],
+      "visibility": {
+        "entry": {
+          "required": false,
+          "not_applicable_reason": "该步不经过菜单或面板入口：目标对象已在层级里，靠 select_object 直接选中，画面变化记在目标项，不另开菜单。"
+        },
+        "target": {
+          "required": true
+        },
+        "interaction": {
+          "required": true
+        },
+        "commit": {
+          "required": true
+        },
+        "result": {
+          "required": true
+        },
+        "readability": {
+          "required": true
+        }
+      }
+    },
+    {
+      "step_id": "save",
+      "action": "unity.scene.save",
+      "parameters": {
+        "scene_resource_id": "Assets/Scenes/SampleScene.unity"
+      },
+      "menu_path": [
+        "File",
+        "Save"
+      ],
+      "menu_fields": [
+        "file_menu",
+        "save_item"
+      ],
+      "visible_subactions": [
+        "click_menu",
+        "show_result"
+      ],
+      "depends_on": [
+        "rename"
+      ],
+      "visibility": {
+        "entry": {
+          "required": true
+        },
+        "target": {
+          "required": false,
+          "not_applicable_reason": "该步不选中任何目标：保存作用在当前已打开的场景上，配方里没有 select_object，目标项不适用。"
+        },
+        "interaction": {
+          "required": true
+        },
+        "commit": {
+          "required": true
+        },
+        "result": {
+          "required": true
+        },
+        "readability": {
+          "required": false,
+          "not_applicable_reason": "该步不读回：保存结果由场景文件与前后差分证明，配方里没有 read_back 子动作，可读项不适用。"
+        }
+      }
+    }
+  ]
+}

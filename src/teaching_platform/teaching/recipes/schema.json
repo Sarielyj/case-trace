@@ -1,0 +1,279 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "教学配方（GUI 路径）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recipe_id",
+    "version",
+    "app_family",
+    "title",
+    "purpose",
+    "compatible",
+    "steps"
+  ],
+  "properties": {
+    "recipe_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{3,120}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "app_family": {
+      "const": "unity"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "compatible": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unity_version",
+        "ui_language"
+      ],
+      "properties": {
+        "unity_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ui_language": {
+          "type": "string",
+          "minLength": 2
+        },
+        "display_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "resolution": {
+          "type": "string",
+          "minLength": 3
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "verified_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "human_reference",
+            "manual_dry_run",
+            "not_verified"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "recorded_at": {
+          "type": "string",
+          "maxLength": 40
+        }
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "kind": {
+            "enum": [
+              "objects_absent",
+              "objects_present",
+              "scene_saved",
+              "inspector_closed"
+            ]
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 20
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "$ref": "#/definitions/step"
+      }
+    }
+  },
+  "definitions": {
+    "visibilityItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "not_applicable_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "if": {
+        "properties": {
+          "required": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "not_applicable_reason"
+        ]
+      }
+    },
+    "visibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry",
+        "target",
+        "interaction",
+        "commit",
+        "result",
+        "readability"
+      ],
+      "properties": {
+        "entry": {
+          "$ref": "#/definitions/visibilityItem"
+        },
+        "target": {
+          "$ref": "#/definitions/visibilityItem"
+        },
+        "interaction": {
+          "$ref": "#/definitions/visibilityItem"
+        },
+        "commit": {
+          "$ref": "#/definitions/visibilityItem"
+        },
+        "result": {
+          "$ref": "#/definitions/visibilityItem"
+        },
+        "readability": {
+          "$ref": "#/definitions/visibilityItem"
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id",
+        "action",
+        "visibility"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "action": {
+          "enum": [
+            "unity.object.create_primitive",
+            "unity.object.rename",
+            "unity.transform.set",
+            "unity.component.add",
+            "unity.scene.save",
+            "unity.scene.reopen",
+            "unity.object.delete",
+            "unity.hierarchy.reparent",
+            "unity.material.set"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "menu_path": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10
+        },
+        "menu_fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "visible_subactions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "enum": [
+              "open_panel",
+              "select_object",
+              "expand_field",
+              "input_value",
+              "submit",
+              "read_back",
+              "show_result",
+              "click_menu"
+            ]
+          }
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10
+        },
+        "visibility": {
+          "$ref": "#/definitions/visibility"
+        }
+      }
+    }
+  }
+}

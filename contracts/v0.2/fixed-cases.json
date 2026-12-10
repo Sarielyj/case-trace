@@ -1,0 +1,1563 @@
+{
+  "contract_version": "0.2",
+  "description": "全部为合成样例；结构校验与业务语义用例分开计数。",
+  "schema_cases": [
+    {
+      "case_id": "valid.request.get_capabilities",
+      "expected_valid": true,
+      "instance": {
+        "tool": "get_capabilities",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "app_family": "unity"
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.create_case",
+      "expected_valid": true,
+      "instance": {
+        "tool": "create_case",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "idempotency_key": "create-001",
+          "source_resource_id": "resource-initial",
+          "requirements": {
+            "objective": "创建并移动演示立方体，形成跟做教程",
+            "learning_objectives": [
+              "学习修改局部位置"
+            ],
+            "prerequisites": [
+              "会打开 Unity"
+            ],
+            "required_methods": [
+              "Inspector 逐字段输入并提交"
+            ],
+            "allowed_alternatives": [],
+            "required_visible_actions": [
+              "显示对象选择、输入及提交过程"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.submit_plan",
+      "expected_valid": true,
+      "instance": {
+        "tool": "submit_plan",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "plan-001",
+          "expected_control_revision": 1,
+          "task_revision": 1,
+          "plan": {
+            "phase": "production",
+            "source_run_id": null,
+            "steps": [
+              {
+                "step_id": "step-001",
+                "depends_on": [],
+                "operation": {
+                  "action": "unity.transform.set",
+                  "target_logical_id": "demo_cube",
+                  "parameters": {
+                    "space": "local",
+                    "position": [
+                      0,
+                      2,
+                      0
+                    ],
+                    "rotation_euler": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "position_unit": "unity_unit",
+                    "rotation_unit": "degree"
+                  }
+                },
+                "recipe_id": "recipe-transform-v1",
+                "required_visible_actions": [
+                  "target",
+                  "interaction",
+                  "commit",
+                  "result"
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "segment_id": "segment-001",
+                "mode": "production",
+                "step_ids": [
+                  "step-001"
+                ],
+                "budget_ms": 60000,
+                "max_actions": 10,
+                "requires_supervision": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.run_segment",
+      "expected_valid": true,
+      "instance": {
+        "tool": "run_segment",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "run-001",
+          "expected_control_revision": 2,
+          "plan_revision": 1,
+          "segment_id": "segment-001",
+          "execution_mode": "production"
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.get_job",
+      "expected_valid": true,
+      "instance": {
+        "tool": "get_job",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "job_id": "job-001"
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.get_evidence",
+      "expected_valid": true,
+      "instance": {
+        "tool": "get_evidence",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "cursor": null,
+          "limit": 50
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.request_stop",
+      "expected_valid": true,
+      "instance": {
+        "tool": "request_stop",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "job_id": "job-001",
+          "kind": "pause",
+          "reason": "教师请求检查当前画面"
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.export_case",
+      "expected_valid": true,
+      "instance": {
+        "tool": "export_case",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "export-001",
+          "expected_control_revision": 9,
+          "plan_revision": 1,
+          "run_id": "run-recording-001",
+          "package_type": "reviewed_tutorial",
+          "output_resource_id": "output-approved"
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.get_capabilities",
+      "expected_valid": true,
+      "instance": {
+        "tool": "get_capabilities",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 2,
+          "outcome": "ok",
+          "data": {
+            "capability_revision": 1,
+            "connected": true,
+            "session_id": "session-001",
+            "session_generation": 1,
+            "capabilities": [
+              {
+                "action_id": "unity.transform.set",
+                "schema_revision": 1,
+                "status": "experimental",
+                "modes": [
+                  "production",
+                  "rehearsal",
+                  "recording"
+                ],
+                "native_write": true,
+                "state_read": true,
+                "gui_teaching": true,
+                "tested_profile_ids": []
+              }
+            ],
+            "issues": []
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.create_case",
+      "expected_valid": true,
+      "instance": {
+        "tool": "create_case",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 2,
+          "outcome": "ok",
+          "data": {
+            "task_revision": 1,
+            "phase": "draft"
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.submit_plan",
+      "expected_valid": true,
+      "instance": {
+        "tool": "submit_plan",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 2,
+          "outcome": "ok",
+          "data": {
+            "plan_revision": 1,
+            "validation": "valid",
+            "issues": []
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.run_segment",
+      "expected_valid": true,
+      "instance": {
+        "tool": "run_segment",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 3,
+          "outcome": "accepted",
+          "data": {
+            "job_id": "job-001"
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.get_job",
+      "expected_valid": true,
+      "instance": {
+        "tool": "get_job",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 2,
+          "outcome": "ok",
+          "data": {
+            "job_id": "job-001",
+            "job_state": "reconciling",
+            "phase": "producing",
+            "stage_state": "blocked",
+            "plan_revision": 1,
+            "run_id": "run-production-001",
+            "progress": null,
+            "blocked_reason": "调用断连，实际结果待对账",
+            "next_action": "reconcile",
+            "event_cursor": "cursor-001",
+            "artifacts": [],
+            "reports": []
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.get_evidence",
+      "expected_valid": true,
+      "instance": {
+        "tool": "get_evidence",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 2,
+          "outcome": "ok",
+          "data": {
+            "items": [
+              {
+                "event_id": "event-001",
+                "stream_id": "stream-001",
+                "source_id": "source-editor",
+                "source_sequence": 1,
+                "session_generation": 1,
+                "received_sequence": 1,
+                "captured_at_ms": null,
+                "received_at_ms": null,
+                "payload_schema": null,
+                "payload": {},
+                "event_kind": "gap",
+                "action_id": null,
+                "attempt_id": null,
+                "snapshot": null,
+                "artifact_refs": [],
+                "message": "合成示例缺口，并非实测记录"
+              }
+            ],
+            "next_cursor": null,
+            "has_more": false,
+            "gap": true
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.request_stop",
+      "expected_valid": true,
+      "instance": {
+        "tool": "request_stop",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 2,
+          "outcome": "ok",
+          "data": {
+            "stop_request_id": "stop-001",
+            "accepted": true,
+            "stop_state": "waiting_host",
+            "side_effect_state": "unknown"
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.export_case",
+      "expected_valid": true,
+      "instance": {
+        "tool": "export_case",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 3,
+          "outcome": "accepted",
+          "data": {
+            "job_id": "job-001"
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.error.unknown",
+      "expected_valid": true,
+      "instance": {
+        "tool": "run_segment",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 2,
+          "outcome": "error",
+          "data": null,
+          "error": {
+            "code": "TIMEOUT_UNKNOWN",
+            "message": "宿主结果未知，先对账",
+            "side_effect_state": "unknown",
+            "retry_policy": "reconcile_first",
+            "details": [],
+            "evidence_refs": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "valid.stop.stale_revision",
+      "expected_valid": true,
+      "instance": {
+        "tool": "request_stop",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "job_id": "job-001",
+          "kind": "pause",
+          "reason": "教师请求检查当前画面",
+          "expected_control_revision": 0
+        }
+      }
+    },
+    {
+      "case_id": "invalid.version",
+      "expected_valid": false,
+      "instance": {
+        "tool": "create_case",
+        "direction": "request",
+        "payload": {
+          "contract_version": "1.0",
+          "request_id": "req-001",
+          "idempotency_key": "create-001",
+          "source_resource_id": "resource-initial",
+          "requirements": {
+            "objective": "创建并移动演示立方体，形成跟做教程",
+            "learning_objectives": [
+              "学习修改局部位置"
+            ],
+            "prerequisites": [
+              "会打开 Unity"
+            ],
+            "required_methods": [
+              "Inspector 逐字段输入并提交"
+            ],
+            "allowed_alternatives": [],
+            "required_visible_actions": [
+              "显示对象选择、输入及提交过程"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "invalid.extra_actor",
+      "expected_valid": false,
+      "instance": {
+        "tool": "run_segment",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "run-001",
+          "expected_control_revision": 2,
+          "plan_revision": 1,
+          "segment_id": "segment-001",
+          "execution_mode": "production",
+          "actor": {
+            "role": "teacher"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "invalid.missing_key",
+      "expected_valid": false,
+      "instance": {
+        "tool": "run_segment",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "expected_control_revision": 2,
+          "plan_revision": 1,
+          "segment_id": "segment-001",
+          "execution_mode": "production"
+        }
+      }
+    },
+    {
+      "case_id": "invalid.revision_string",
+      "expected_valid": false,
+      "instance": {
+        "tool": "submit_plan",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "plan-001",
+          "expected_control_revision": "1",
+          "task_revision": 1,
+          "plan": {
+            "phase": "production",
+            "source_run_id": null,
+            "steps": [
+              {
+                "step_id": "step-001",
+                "depends_on": [],
+                "operation": {
+                  "action": "unity.transform.set",
+                  "target_logical_id": "demo_cube",
+                  "parameters": {
+                    "space": "local",
+                    "position": [
+                      0,
+                      2,
+                      0
+                    ],
+                    "rotation_euler": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "position_unit": "unity_unit",
+                    "rotation_unit": "degree"
+                  }
+                },
+                "recipe_id": "recipe-transform-v1",
+                "required_visible_actions": [
+                  "target",
+                  "interaction",
+                  "commit",
+                  "result"
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "segment_id": "segment-001",
+                "mode": "production",
+                "step_ids": [
+                  "step-001"
+                ],
+                "budget_ms": 60000,
+                "max_actions": 10,
+                "requires_supervision": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "invalid.negative_revision",
+      "expected_valid": false,
+      "instance": {
+        "tool": "run_segment",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "run-001",
+          "expected_control_revision": -1,
+          "plan_revision": 1,
+          "segment_id": "segment-001",
+          "execution_mode": "production"
+        }
+      }
+    },
+    {
+      "case_id": "invalid.vector_length",
+      "expected_valid": false,
+      "instance": {
+        "tool": "submit_plan",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "plan-001",
+          "expected_control_revision": 1,
+          "task_revision": 1,
+          "plan": {
+            "phase": "production",
+            "source_run_id": null,
+            "steps": [
+              {
+                "step_id": "step-001",
+                "depends_on": [],
+                "operation": {
+                  "action": "unity.transform.set",
+                  "target_logical_id": "demo_cube",
+                  "parameters": {
+                    "space": "local",
+                    "position": [
+                      0,
+                      2
+                    ],
+                    "rotation_euler": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "position_unit": "unity_unit",
+                    "rotation_unit": "degree"
+                  }
+                },
+                "recipe_id": "recipe-transform-v1",
+                "required_visible_actions": [
+                  "target",
+                  "interaction",
+                  "commit",
+                  "result"
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "segment_id": "segment-001",
+                "mode": "production",
+                "step_ids": [
+                  "step-001"
+                ],
+                "budget_ms": 60000,
+                "max_actions": 10,
+                "requires_supervision": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "invalid.numeric_string",
+      "expected_valid": false,
+      "instance": {
+        "tool": "submit_plan",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "plan-001",
+          "expected_control_revision": 1,
+          "task_revision": 1,
+          "plan": {
+            "phase": "production",
+            "source_run_id": null,
+            "steps": [
+              {
+                "step_id": "step-001",
+                "depends_on": [],
+                "operation": {
+                  "action": "unity.transform.set",
+                  "target_logical_id": "demo_cube",
+                  "parameters": {
+                    "space": "local",
+                    "position": [
+                      0,
+                      "2",
+                      0
+                    ],
+                    "rotation_euler": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "position_unit": "unity_unit",
+                    "rotation_unit": "degree"
+                  }
+                },
+                "recipe_id": "recipe-transform-v1",
+                "required_visible_actions": [
+                  "target",
+                  "interaction",
+                  "commit",
+                  "result"
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "segment_id": "segment-001",
+                "mode": "production",
+                "step_ids": [
+                  "step-001"
+                ],
+                "budget_ms": 60000,
+                "max_actions": 10,
+                "requires_supervision": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "invalid.zero_scale",
+      "expected_valid": false,
+      "instance": {
+        "tool": "submit_plan",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "plan-001",
+          "expected_control_revision": 1,
+          "task_revision": 1,
+          "plan": {
+            "phase": "production",
+            "source_run_id": null,
+            "steps": [
+              {
+                "step_id": "step-001",
+                "depends_on": [],
+                "operation": {
+                  "action": "unity.transform.set",
+                  "target_logical_id": "demo_cube",
+                  "parameters": {
+                    "space": "local",
+                    "position": [
+                      0,
+                      2,
+                      0
+                    ],
+                    "rotation_euler": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      0,
+                      1
+                    ],
+                    "position_unit": "unity_unit",
+                    "rotation_unit": "degree"
+                  }
+                },
+                "recipe_id": "recipe-transform-v1",
+                "required_visible_actions": [
+                  "target",
+                  "interaction",
+                  "commit",
+                  "result"
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "segment_id": "segment-001",
+                "mode": "production",
+                "step_ids": [
+                  "step-001"
+                ],
+                "budget_ms": 60000,
+                "max_actions": 10,
+                "requires_supervision": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "invalid.unknown_action",
+      "expected_valid": false,
+      "instance": {
+        "tool": "submit_plan",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "plan-001",
+          "expected_control_revision": 1,
+          "task_revision": 1,
+          "plan": {
+            "phase": "production",
+            "source_run_id": null,
+            "steps": [
+              {
+                "step_id": "step-001",
+                "depends_on": [],
+                "operation": {
+                  "action": "unity.execute_csharp",
+                  "target_logical_id": "demo_cube",
+                  "parameters": {
+                    "space": "local",
+                    "position": [
+                      0,
+                      2,
+                      0
+                    ],
+                    "rotation_euler": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "position_unit": "unity_unit",
+                    "rotation_unit": "degree"
+                  }
+                },
+                "recipe_id": "recipe-transform-v1",
+                "required_visible_actions": [
+                  "target",
+                  "interaction",
+                  "commit",
+                  "result"
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "segment_id": "segment-001",
+                "mode": "production",
+                "step_ids": [
+                  "step-001"
+                ],
+                "budget_ms": 60000,
+                "max_actions": 10,
+                "requires_supervision": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "invalid.unknown_parameter",
+      "expected_valid": false,
+      "instance": {
+        "tool": "submit_plan",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "idempotency_key": "plan-001",
+          "expected_control_revision": 1,
+          "task_revision": 1,
+          "plan": {
+            "phase": "production",
+            "source_run_id": null,
+            "steps": [
+              {
+                "step_id": "step-001",
+                "depends_on": [],
+                "operation": {
+                  "action": "unity.transform.set",
+                  "target_logical_id": "demo_cube",
+                  "parameters": {
+                    "space": "local",
+                    "position": [
+                      0,
+                      2,
+                      0
+                    ],
+                    "rotation_euler": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "position_unit": "unity_unit",
+                    "rotation_unit": "degree",
+                    "execute": "arbitrary"
+                  }
+                },
+                "recipe_id": "recipe-transform-v1",
+                "required_visible_actions": [
+                  "target",
+                  "interaction",
+                  "commit",
+                  "result"
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "segment_id": "segment-001",
+                "mode": "production",
+                "step_ids": [
+                  "step-001"
+                ],
+                "budget_ms": 60000,
+                "max_actions": 10,
+                "requires_supervision": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "invalid.limit",
+      "expected_valid": false,
+      "instance": {
+        "tool": "get_evidence",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "cursor": null,
+          "limit": 201
+        }
+      }
+    },
+    {
+      "case_id": "invalid.two_selectors",
+      "expected_valid": false,
+      "instance": {
+        "tool": "get_evidence",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "cursor": null,
+          "limit": 50,
+          "evidence_id": "evidence-001"
+        }
+      }
+    },
+    {
+      "case_id": "invalid.no_selector",
+      "expected_valid": false,
+      "instance": {
+        "tool": "get_evidence",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "case_id": "invalid.job_unknown",
+      "expected_valid": false,
+      "instance": {
+        "tool": "get_job",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 2,
+          "outcome": "ok",
+          "data": {
+            "job_id": "job-001",
+            "job_state": "unknown",
+            "phase": "producing",
+            "stage_state": "blocked",
+            "plan_revision": 1,
+            "run_id": "run-production-001",
+            "progress": null,
+            "blocked_reason": "调用断连，实际结果待对账",
+            "next_action": "reconcile",
+            "event_cursor": "cursor-001",
+            "artifacts": [],
+            "reports": []
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "invalid.accepted_no_job",
+      "expected_valid": false,
+      "instance": {
+        "tool": "run_segment",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 3,
+          "outcome": "accepted",
+          "data": {},
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "invalid.accepted_with_error",
+      "expected_valid": false,
+      "instance": {
+        "tool": "run_segment",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-001",
+          "task_id": "task-001",
+          "control_revision": 3,
+          "outcome": "accepted",
+          "data": {
+            "job_id": "job-001"
+          },
+          "error": {
+            "code": "TIMEOUT_UNKNOWN",
+            "message": "宿主结果未知，先对账",
+            "side_effect_state": "unknown",
+            "retry_policy": "reconcile_first",
+            "details": [],
+            "evidence_refs": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.list_templates",
+      "expected_valid": true,
+      "instance": {
+        "tool": "list_templates",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-101",
+          "app_family": "unity"
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.list_templates",
+      "expected_valid": true,
+      "instance": {
+        "tool": "list_templates",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-101",
+          "task_id": null,
+          "control_revision": null,
+          "outcome": "ok",
+          "data": {
+            "templates": [
+              {
+                "template_id": "unity.three_cube_row.v1",
+                "version": 1,
+                "title": "三块一排",
+                "goal": "创建三个方块并保存场景",
+                "step_count": 5,
+                "actions": [
+                  "unity.object.create_primitive",
+                  "unity.object.rename",
+                  "unity.scene.save"
+                ],
+                "budget": {
+                  "max_steps": 8,
+                  "max_tool_calls": 40,
+                  "max_retries": 1,
+                  "max_seconds": 120
+                }
+              }
+            ],
+            "total": 1
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.run_template",
+      "expected_valid": true,
+      "instance": {
+        "tool": "run_template",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-102",
+          "template_id": "unity.three_cube_row.v1",
+          "run_id": "run-001",
+          "model_claim": "已完成全部步骤"
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.run_template",
+      "expected_valid": true,
+      "instance": {
+        "tool": "run_template",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-101",
+          "task_id": null,
+          "control_revision": null,
+          "outcome": "ok",
+          "data": {
+            "template_id": "unity.three_cube_row.v1",
+            "run_id": "run-001",
+            "status": "passed",
+            "steps": [
+              {
+                "step_id": "left",
+                "action": "unity.object.create_primitive",
+                "verdict": "applied",
+                "attempts": 1,
+                "depends_on": [],
+                "dependencies_satisfied": true
+              }
+            ],
+            "acceptance": [
+              {
+                "kind": "objects_present",
+                "ok": true,
+                "detail": "对象齐全"
+              }
+            ],
+            "budget": {
+              "max_steps": 8,
+              "max_tool_calls": 40,
+              "max_retries": 1,
+              "max_seconds": 120,
+              "steps_used": 1,
+              "tool_calls": 3,
+              "retries": 0,
+              "elapsed_seconds": 0.4,
+              "token_budget": "unknown",
+              "model_cost": "unknown"
+            },
+            "interventions": [],
+            "failed_attempts": [],
+            "model_claim": "已完成全部步骤",
+            "model_claim_used_for_verdict": false,
+            "teaching_checks": []
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "case_id": "valid.request.run_recipe",
+      "expected_valid": true,
+      "instance": {
+        "tool": "run_recipe",
+        "direction": "request",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-p6-recipe",
+          "recipe_id": "unity.gui.create_and_rename.v1",
+          "run_id": "run-p6-recipe"
+        }
+      }
+    },
+    {
+      "case_id": "valid.response.run_recipe",
+      "expected_valid": true,
+      "instance": {
+        "tool": "run_recipe",
+        "direction": "response",
+        "payload": {
+          "contract_version": "0.2",
+          "request_id": "req-p6-recipe",
+          "task_id": null,
+          "control_revision": null,
+          "outcome": "ok",
+          "data": {
+            "recipe_id": "unity.gui.create_and_rename.v1",
+            "run_id": "run-p6-recipe",
+            "status": "passed",
+            "teaching_status": "passed",
+            "teaching_publishable": true,
+            "steps": []
+          },
+          "error": null
+        }
+      }
+    }
+  ],
+  "internal_cases": [
+    {
+      "case_id": "internal.action_request",
+      "target_def": "ActionRequest",
+      "expected_valid": true,
+      "instance": {
+        "contract_version": "0.2",
+        "request_id": "req-internal",
+        "task_id": "task-001",
+        "task_revision": 1,
+        "plan_revision": 1,
+        "run_id": "run-production-001",
+        "workspace_id": "workspace-production",
+        "session_id": "session-001",
+        "session_generation": 1,
+        "action_id": "action-001",
+        "attempt_id": "attempt-001",
+        "operation": {
+          "action": "unity.transform.set",
+          "target_logical_id": "demo_cube",
+          "parameters": {
+            "space": "local",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "rotation_euler": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "position_unit": "unity_unit",
+            "rotation_unit": "degree"
+          }
+        },
+        "mode": "native_production",
+        "expected_state_version": 3,
+        "grant_id": "grant-001",
+        "timeout_ms": 30000
+      }
+    },
+    {
+      "case_id": "internal.action_unknown",
+      "target_def": "ActionResult",
+      "expected_valid": true,
+      "instance": {
+        "attempt_id": "attempt-001",
+        "attempt_state": "unknown",
+        "side_effect_state": "unknown",
+        "before_snapshot_id": "snapshot-before",
+        "after_snapshot_id": null,
+        "actual_changes": [],
+        "error": {
+          "code": "TIMEOUT_UNKNOWN",
+          "message": "合成示例：等待对账",
+          "side_effect_state": "unknown",
+          "retry_policy": "reconcile_first",
+          "details": [],
+          "evidence_refs": []
+        },
+        "evidence_refs": []
+      }
+    },
+    {
+      "case_id": "internal.capture",
+      "target_def": "CaptureConfig",
+      "expected_valid": true,
+      "instance": {
+        "backend": "ffmpeg",
+        "capture_source": "display",
+        "source_id": "display-primary",
+        "width_px": 1920,
+        "height_px": 1080,
+        "dpi_scale": 1,
+        "fps": 30,
+        "cursor": true,
+        "audio": false,
+        "container": "matroska",
+        "encoder": "libx264",
+        "quality_mode": "crf",
+        "quality_value": 20,
+        "output_resource_id": "output-raw"
+      }
+    },
+    {
+      "case_id": "internal.media_link",
+      "target_def": "MediaLink",
+      "expected_valid": true,
+      "instance": {
+        "run_id": "run-recording-001",
+        "attempt_id": "attempt-001",
+        "step_id": "step-001",
+        "requirement_id": "visible-commit",
+        "artifact_id": "video-raw",
+        "start_pts_ms": 1000,
+        "end_pts_ms": 2500,
+        "source_width_px": 1920,
+        "source_height_px": 1080,
+        "region": {
+          "x": 1200,
+          "y": 150,
+          "width": 600,
+          "height": 400
+        },
+        "time_mapping_revision": 1,
+        "alignment_error_ms": 33
+      }
+    },
+    {
+      "case_id": "internal.scope",
+      "target_def": "ScopeInput",
+      "expected_valid": true,
+      "instance": {
+        "contract_version": "0.2",
+        "request_id": "req-scope",
+        "idempotency_key": "scope-001",
+        "source_project_path": "D:/TeachingDemo/Initial",
+        "data_root_path": "D:/TeachingDemo/Work",
+        "output_root_path": "D:/TeachingDemo/Output"
+      }
+    },
+    {
+      "case_id": "internal.grant",
+      "target_def": "GrantInput",
+      "expected_valid": true,
+      "instance": {
+        "contract_version": "0.2",
+        "request_id": "req-grant",
+        "task_id": "task-001",
+        "idempotency_key": "grant-001",
+        "expected_control_revision": 1,
+        "plan_revision": 1,
+        "segment_ids": [
+          "segment-001"
+        ],
+        "expires_after_ms": 60000,
+        "max_actions": 10
+      }
+    },
+    {
+      "case_id": "internal.review",
+      "target_def": "ReviewInput",
+      "expected_valid": true,
+      "instance": {
+        "contract_version": "0.2",
+        "request_id": "req-review",
+        "task_id": "task-001",
+        "idempotency_key": "review-001",
+        "expected_control_revision": 9,
+        "plan_revision": 1,
+        "run_id": "run-recording-001",
+        "artifact_id": "video-final",
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "pass",
+        "report_ids": [
+          "report-media"
+        ],
+        "comment": "合成示例：关键过程可读"
+      }
+    },
+    {
+      "case_id": "internal.recording_status",
+      "target_def": "RecordingStatus",
+      "expected_valid": true,
+      "instance": {
+        "recording_id": "recording-001",
+        "task_id": "task-001",
+        "run_id": "run-recording-001",
+        "recorder_state": "starting",
+        "first_frame_confirmed": false,
+        "capture_valid": false,
+        "frame_count": null,
+        "duration_ms": null,
+        "artifact": null,
+        "error": null
+      }
+    },
+    {
+      "case_id": "invalid.internal.fps_string",
+      "target_def": "CaptureConfig",
+      "expected_valid": false,
+      "instance": {
+        "backend": "ffmpeg",
+        "capture_source": "display",
+        "source_id": "display-primary",
+        "width_px": 1920,
+        "height_px": 1080,
+        "dpi_scale": 1,
+        "fps": "30",
+        "cursor": true,
+        "audio": false,
+        "container": "matroska",
+        "encoder": "libx264",
+        "quality_mode": "crf",
+        "quality_value": 20,
+        "output_resource_id": "output-raw"
+      }
+    },
+    {
+      "case_id": "invalid.internal.hash",
+      "target_def": "ReviewInput",
+      "expected_valid": false,
+      "instance": {
+        "contract_version": "0.2",
+        "request_id": "req-review",
+        "task_id": "task-001",
+        "idempotency_key": "review-001",
+        "expected_control_revision": 9,
+        "plan_revision": 1,
+        "run_id": "run-recording-001",
+        "artifact_id": "video-final",
+        "artifact_sha256": "not-a-hash",
+        "decision": "pass",
+        "report_ids": [
+          "report-media"
+        ],
+        "comment": "合成示例：关键过程可读"
+      }
+    },
+    {
+      "case_id": "invalid.internal.permission_actor",
+      "target_def": "GrantInput",
+      "expected_valid": false,
+      "instance": {
+        "contract_version": "0.2",
+        "request_id": "req-grant",
+        "task_id": "task-001",
+        "idempotency_key": "grant-001",
+        "expected_control_revision": 1,
+        "plan_revision": 1,
+        "segment_ids": [
+          "segment-001"
+        ],
+        "expires_after_ms": 60000,
+        "max_actions": 10,
+        "actor": "teacher"
+      }
+    },
+    {
+      "case_id": "invalid.internal.negative_pts",
+      "target_def": "MediaLink",
+      "expected_valid": false,
+      "instance": {
+        "run_id": "run-recording-001",
+        "attempt_id": "attempt-001",
+        "step_id": "step-001",
+        "requirement_id": "visible-commit",
+        "artifact_id": "video-raw",
+        "start_pts_ms": -1,
+        "end_pts_ms": 2500,
+        "source_width_px": 1920,
+        "source_height_px": 1080,
+        "region": {
+          "x": 1200,
+          "y": 150,
+          "width": 600,
+          "height": 400
+        },
+        "time_mapping_revision": 1,
+        "alignment_error_ms": 33
+      }
+    }
+  ],
+  "semantic_scenarios": [
+    {
+      "scenario_id": "SEM01",
+      "tool": "run_segment",
+      "given": "同键同内容重传",
+      "expect": "返回原 job_id，无重复副作用",
+      "execution_status": "passed_synthetic"
+    },
+    {
+      "scenario_id": "SEM02",
+      "tool": "run_segment",
+      "given": "同键但内容变化",
+      "expect": "IDEMPOTENCY_CONFLICT",
+      "execution_status": "passed_synthetic"
+    },
+    {
+      "scenario_id": "SEM03",
+      "tool": "run_segment",
+      "given": "新请求控制版本过期",
+      "expect": "CONTROL_CONFLICT，副作用 not_started",
+      "execution_status": "passed_synthetic"
+    },
+    {
+      "scenario_id": "SEM04",
+      "tool": "request_stop",
+      "given": "有停止权限，旧控制版本且写入许可已到期",
+      "expect": "仍受理停止",
+      "execution_status": "passed_synthetic"
+    },
+    {
+      "scenario_id": "SEM05",
+      "tool": "submit_plan",
+      "given": "两个步骤依赖成环，结构类型合法",
+      "expect": "语义 invalid，不得冻结执行",
+      "execution_status": "passed_synthetic"
+    },
+    {
+      "scenario_id": "SEM06",
+      "tool": "export_case",
+      "given": "媒体未 finalized 或教师审阅属于旧 hash",
+      "expect": "ARTIFACT_NOT_READY 或 REVIEW_REQUIRED",
+      "execution_status": "passed_synthetic"
+    },
+    {
+      "scenario_id": "SEM07",
+      "tool": "run_segment",
+      "given": "已执行但回执丢失",
+      "expect": "attempt unknown，job reconciling，重发 0 次",
+      "execution_status": "passed_synthetic"
+    },
+    {
+      "scenario_id": "SEM08",
+      "tool": "get_evidence",
+      "given": "游标形状合法但属于其他任务",
+      "expect": "SCOPE_DENIED",
+      "execution_status": "passed_synthetic"
+    },
+    {
+      "scenario_id": "SEM09",
+      "tool": "run_segment",
+      "given": "配方不支持当前软件版本",
+      "expect": "UNSUPPORTED_CAPABILITY，不后台补做",
+      "execution_status": "passed_synthetic"
+    }
+  ]
+}

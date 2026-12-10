@@ -1,0 +1,22 @@
+{
+  "checked_on": "2026-11-12",
+  "status": "offline_structure_checks_passed",
+  "python": "3.13.9",
+  "validator": "jsonschema 4.26.0",
+  "schema_draft": "2020-12",
+  "definitions": 58,
+  "public_structure_cases": 34,
+  "internal_structure_cases": 12,
+  "expected_accepts": 26,
+  "expected_rejects": 20,
+  "structure_mismatches": 0,
+  "standalone_mcp_tools": 8,
+  "standalone_public_cases": 34,
+  "standalone_mismatches": 0,
+  "semantic_scenarios": 9,
+  "semantic_scenarios_executed": 0,
+  "mcp_server_registered": false,
+  "unity_tested": false,
+  "recording_tested": false,
+  "full_E0_executed": false
+}

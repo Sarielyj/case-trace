@@ -1,0 +1,56 @@
+{
+  "design_version": "0.1",
+  "status": "not_measured",
+  "profile_id": "unity-primary-1080p30-candidate",
+  "candidate_versions": {
+    "python": "3.13.9",
+    "mcp": "2.3.0",
+    "pydantic": "2.14.3",
+    "fastapi": "0.162.3",
+    "pyinstaller": "6.22.3",
+    "pyautogui": "0.9.54",
+    "unity_editor": "6000.3.24f1",
+    "obs_comparison": "33.0.0",
+    "ffmpeg_source_candidate": "9.0.2"
+  },
+  "actual_installed_versions": null,
+  "host_version": null,
+  "os_build": null,
+  "ffmpeg_binary_sha256": null,
+  "ffmpeg_build_config": null,
+  "recording_design": {
+    "width_px": 1920,
+    "height_px": 1080,
+    "fps": 30,
+    "cursor": true,
+    "audio": false,
+    "capture_source": "display",
+    "raw_container": "matroska",
+    "distribution_video": "H.264 MP4",
+    "software_encoder": "libx264",
+    "crf": 20,
+    "preset": "veryfast",
+    "keyframe_interval_seconds": 2
+  },
+  "measurement": null,
+  "thresholds_proposed": {
+    "short_trials_per_backend": 10,
+    "short_seconds": 180,
+    "long_trials_per_selected_backend": 3,
+    "long_seconds": 1800,
+    "required_visibility_coverage": 1,
+    "first_valid_frame_ms_max": 5000,
+    "stop_dispatch_ack_ms_p95": 500,
+    "recording_stop_finalize_ms_p95": 10000,
+    "alignment_error_ms_max": 100,
+    "visible_interaction_missing": false,
+    "decode_errors_allowed": 0,
+    "unaccounted_artifacts_allowed": 0
+  },
+  "decision": {
+    "primary_candidate": "ffmpeg_display_capture",
+    "comparison": "obs_display_capture",
+    "chosen_backend": null,
+    "reason": "尚无冻结配置下的 B0/B1/B2 同任务对照测量；现有 2560×1600 全桌面 v3 校准片不计矩阵样本，B3 稳定性、B4 故障恢复和 B5 清洁部署也未验收，因此不能锁定后端。"
+  }
+}

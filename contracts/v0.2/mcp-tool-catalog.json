@@ -1,0 +1,4782 @@
+{
+  "contract_version": "0.2",
+  "status": "design_only_not_registered",
+  "tools": [
+    {
+      "name": "get_capabilities",
+      "description": "教学案例平台：get_capabilities；权限和业务语义由本地执行端校验。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "app_family": {
+            "$ref": "#/$defs/Id"
+          },
+          "task_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "session_id": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "ok"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "capability_revision": {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  "connected": {
+                    "type": "boolean"
+                  },
+                  "session_id": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Id"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "session_generation": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/PositiveRevision"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "capabilities": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/Capability"
+                    },
+                    "minItems": 0,
+                    "maxItems": 200
+                  },
+                  "issues": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/Issue"
+                    },
+                    "minItems": 0,
+                    "maxItems": 200
+                  }
+                },
+                "required": [
+                  "capability_revision",
+                  "connected",
+                  "session_id",
+                  "session_generation",
+                  "capabilities",
+                  "issues"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "Capability": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string",
+                "enum": [
+                  "unity.object.create_primitive",
+                  "unity.object.rename",
+                  "unity.transform.set",
+                  "unity.component.add",
+                  "unity.scene.save",
+                  "unity.scene.reopen",
+                  "unity.object.delete",
+                  "unity.hierarchy.reparent",
+                  "unity.material.set"
+                ]
+              },
+              "schema_revision": {
+                "$ref": "#/$defs/PositiveRevision"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "experimental",
+                  "unsupported"
+                ]
+              },
+              "modes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "production",
+                    "rehearsal",
+                    "recording"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 3
+              },
+              "native_write": {
+                "type": "boolean"
+              },
+              "state_read": {
+                "type": "boolean"
+              },
+              "gui_teaching": {
+                "type": "boolean"
+              },
+              "tested_profile_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 20
+              }
+            },
+            "required": [
+              "action_id",
+              "schema_revision",
+              "status",
+              "modes",
+              "native_write",
+              "state_read",
+              "gui_teaching",
+              "tested_profile_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "name": "create_case",
+      "description": "教学案例平台：create_case；权限和业务语义由本地执行端校验。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "idempotency_key": {
+            "$ref": "#/$defs/Id"
+          },
+          "requirements": {
+            "$ref": "#/$defs/Requirements"
+          },
+          "source_resource_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "workflow": {
+            "$ref": "#/$defs/Workflow"
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id",
+          "idempotency_key",
+          "requirements",
+          "source_resource_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Requirements": {
+            "type": "object",
+            "properties": {
+              "objective": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "learning_objectives": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "minItems": 1,
+                "maxItems": 20
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "minItems": 0,
+                "maxItems": 20
+              },
+              "required_methods": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "minItems": 1,
+                "maxItems": 20
+              },
+              "allowed_alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "minItems": 0,
+                "maxItems": 20
+              },
+              "required_visible_actions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "minItems": 1,
+                "maxItems": 50
+              }
+            },
+            "required": [
+              "objective",
+              "learning_objectives",
+              "prerequisites",
+              "required_methods",
+              "allowed_alternatives",
+              "required_visible_actions"
+            ],
+            "additionalProperties": false
+          },
+          "Workflow": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "enum": [
+                  "from_requirements",
+                  "from_reference_project"
+                ]
+              },
+              "workspace": {
+                "type": "object",
+                "properties": {
+                  "unity_version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "project_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                },
+                "required": [
+                  "project_path"
+                ],
+                "additionalProperties": false
+              },
+              "reference_project": {
+                "type": "object",
+                "properties": {
+                  "project_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "source_access": {
+                    "const": "read_only"
+                  },
+                  "selected_scope": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "asset_policy": {
+                    "enum": [
+                      "reuse_selected_assets",
+                      "rebuild_without_source_assets"
+                    ]
+                  },
+                  "comparison_criteria": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "minItems": 1,
+                    "maxItems": 50
+                  }
+                },
+                "required": [
+                  "project_path",
+                  "source_access",
+                  "selected_scope",
+                  "asset_policy",
+                  "comparison_criteria"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "mode": {
+                      "const": "from_reference_project"
+                    }
+                  },
+                  "required": [
+                    "mode"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "reference_project"
+                  ]
+                }
+              }
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "ok"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "task_revision": {
+                    "$ref": "#/$defs/PositiveRevision"
+                  },
+                  "phase": {
+                    "const": "draft"
+            },
+            "workflow_mode": {
+              "enum": [
+                "from_requirements",
+                "from_reference_project"
+              ]
+                  }
+                },
+                "required": [
+                  "task_revision",
+                  "phase"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        }
+      }
+    },
+    {
+      "name": "submit_plan",
+      "description": "教学案例平台：submit_plan；权限和业务语义由本地执行端校验。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "task_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "idempotency_key": {
+            "$ref": "#/$defs/Id"
+          },
+          "expected_control_revision": {
+            "$ref": "#/$defs/Revision"
+          },
+          "task_revision": {
+            "$ref": "#/$defs/PositiveRevision"
+          },
+          "plan": {
+            "$ref": "#/$defs/Plan"
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id",
+          "task_id",
+          "idempotency_key",
+          "expected_control_revision",
+          "task_revision",
+          "plan"
+        ],
+        "additionalProperties": false,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "Plan": {
+            "type": "object",
+            "properties": {
+              "phase": {
+                "$ref": "#/$defs/Mode"
+              },
+          "workflow_mode": {
+            "enum": [
+              "from_requirements",
+              "from_reference_project"
+            ]
+          },
+              "source_run_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PlanStep"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "segments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Segment"
+                },
+                "minItems": 1,
+                "maxItems": 20
+              }
+            },
+            "required": [
+              "phase",
+              "source_run_id",
+              "steps",
+              "segments"
+            ],
+            "additionalProperties": false
+          },
+          "Mode": {
+            "type": "string",
+            "enum": [
+              "prepare_workspace",
+              "production",
+              "rehearsal",
+              "recording",
+              "postprocess"
+            ]
+          },
+          "PlanStep": {
+            "type": "object",
+            "properties": {
+              "step_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "operation": {
+                "$ref": "#/$defs/Action"
+              },
+              "recipe_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "required_visible_actions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "entry",
+                    "target",
+                    "interaction",
+                    "commit",
+                    "result"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "step_id",
+              "depends_on",
+              "operation",
+              "recipe_id",
+              "required_visible_actions"
+            ],
+            "additionalProperties": false
+          },
+          "Action": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "unity.object.create_primitive"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "primitive": {
+                        "type": "string",
+                        "enum": [
+                          "cube",
+                          "sphere",
+                          "capsule",
+                          "cylinder",
+                          "plane",
+                          "quad"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "primitive"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "unity.object.rename"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "unity.transform.set"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "space": {
+                        "const": "local"
+                      },
+                      "position": {
+                        "$ref": "#/$defs/Vector3"
+                      },
+                      "rotation_euler": {
+                        "$ref": "#/$defs/Vector3"
+                      },
+                      "scale": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 10000
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "position_unit": {
+                        "const": "unity_unit"
+                      },
+                      "rotation_unit": {
+                        "const": "degree"
+                      }
+                    },
+                    "required": [
+                      "space",
+                      "position",
+                      "rotation_euler",
+                      "scale",
+                      "position_unit",
+                      "rotation_unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "unity.component.add"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "component_type": {
+                        "type": "string",
+                        "enum": [
+                          "Rigidbody",
+                          "BoxCollider",
+                          "SphereCollider"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "component_type"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "unity.scene.save"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "scene_resource_id": {
+                        "$ref": "#/$defs/Id"
+                      }
+                    },
+                    "required": [
+                      "scene_resource_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "unity.scene.reopen"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "scene_resource_id": {
+                        "$ref": "#/$defs/Id"
+                      }
+                    },
+                    "required": [
+                      "scene_resource_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "synthetic.three_d.position.set"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "sample_id": {
+                        "$ref": "#/$defs/Id"
+                      },
+                      "expected_revision": {
+                        "$ref": "#/$defs/PositiveRevision"
+                      },
+                      "position": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "position_unit": {
+                        "const": "m"
+                      }
+                    },
+                    "required": [
+                      "sample_id",
+                      "expected_revision",
+                      "position",
+                      "position_unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "synthetic.two_d.rectangle.resize"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "sample_id": {
+                        "$ref": "#/$defs/Id"
+                      },
+                      "expected_revision": {
+                        "$ref": "#/$defs/PositiveRevision"
+                      },
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "coordinate_unit": {
+                        "const": "mm"
+                      }
+                    },
+                    "required": [
+                      "sample_id",
+                      "expected_revision",
+                      "width",
+                      "height",
+                      "coordinate_unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "synthetic.image.layer.opacity.set"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "sample_id": {
+                        "$ref": "#/$defs/Id"
+                      },
+                      "expected_revision": {
+                        "$ref": "#/$defs/PositiveRevision"
+                      },
+                      "layer_id": {
+                        "$ref": "#/$defs/Id"
+                      },
+                      "opacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "opacity_unit": {
+                        "const": "ratio"
+                      }
+                    },
+                    "required": [
+                      "sample_id",
+                      "expected_revision",
+                      "layer_id",
+                      "opacity",
+                      "opacity_unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "synthetic.timeline.duration.set"
+                  },
+                  "target_logical_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "sample_id": {
+                        "$ref": "#/$defs/Id"
+                      },
+                      "expected_revision": {
+                        "$ref": "#/$defs/PositiveRevision"
+                      },
+                      "duration_frames": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "time_unit": {
+                        "const": "frame"
+                      }
+                    },
+                    "required": [
+                      "sample_id",
+                      "expected_revision",
+                      "duration_frames",
+                      "time_unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "action",
+                  "target_logical_id",
+                  "parameters"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "Vector3": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000,
+              "maximum": 1000000
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "Segment": {
+            "type": "object",
+            "properties": {
+              "segment_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "mode": {
+                "$ref": "#/$defs/Mode"
+              },
+              "step_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "budget_ms": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 1800000
+              },
+              "max_actions": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "requires_supervision": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "segment_id",
+              "mode",
+              "step_ids",
+              "budget_ms",
+              "max_actions",
+              "requires_supervision"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "ok"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "plan_revision": {
+                    "$ref": "#/$defs/PositiveRevision"
+                  },
+                  "validation": {
+                    "type": "string",
+                    "enum": [
+                      "valid",
+                      "invalid"
+                    ]
+                  },
+                  "issues": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/Issue"
+                    },
+                    "minItems": 0,
+                    "maxItems": 200
+                  }
+                },
+                "required": [
+                  "plan_revision",
+                  "validation",
+                  "issues"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        }
+      }
+    },
+    {
+      "name": "run_segment",
+      "description": "教学案例平台：run_segment；权限和业务语义由本地执行端校验。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "task_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "idempotency_key": {
+            "$ref": "#/$defs/Id"
+          },
+          "expected_control_revision": {
+            "$ref": "#/$defs/Revision"
+          },
+          "plan_revision": {
+            "$ref": "#/$defs/PositiveRevision"
+          },
+          "segment_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "execution_mode": {
+            "$ref": "#/$defs/Mode"
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id",
+          "task_id",
+          "idempotency_key",
+          "expected_control_revision",
+          "plan_revision",
+          "segment_id",
+          "execution_mode"
+        ],
+        "additionalProperties": false,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "Mode": {
+            "type": "string",
+            "enum": [
+              "prepare_workspace",
+              "production",
+              "rehearsal",
+              "recording",
+              "postprocess"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "accepted"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "job_id": {
+                    "$ref": "#/$defs/Id"
+                  }
+                },
+                "required": [
+                  "job_id"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "name": "get_job",
+      "description": "教学案例平台：get_job；权限和业务语义由本地执行端校验。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "job_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "after_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id",
+          "job_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "ok"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "job_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "job_state": {
+                    "$ref": "#/$defs/JobState"
+                  },
+                  "phase": {
+                    "$ref": "#/$defs/Phase"
+                  },
+                  "stage_state": {
+                    "$ref": "#/$defs/StageState"
+                  },
+                  "plan_revision": {
+                    "$ref": "#/$defs/PositiveRevision"
+                  },
+    "workflow_mode": {
+      "enum": [
+        "from_requirements",
+        "from_reference_project"
+      ]
+    },
+                  "run_id": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Id"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "progress": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "blocked_reason": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "next_action": {
+                    "type": "string",
+                    "enum": [
+                      "poll",
+                      "agent_plan",
+                      "user_fix",
+                      "user_review",
+                      "reconcile",
+                      "none"
+                    ]
+                  },
+                  "event_cursor": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "artifacts": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/Artifact"
+                    },
+                    "minItems": 0,
+                    "maxItems": 200
+                  },
+                  "reports": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/Report"
+                    },
+                    "minItems": 0,
+                    "maxItems": 200
+                  }
+                },
+                "required": [
+                  "job_id",
+                  "job_state",
+                  "phase",
+                  "stage_state",
+                  "plan_revision",
+    "workflow_mode",
+                  "run_id",
+                  "progress",
+                  "blocked_reason",
+                  "next_action",
+                  "event_cursor",
+                  "artifacts",
+                  "reports"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "JobState": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "stop_requested",
+              "paused",
+              "needs_agent",
+              "reconciling",
+              "completed",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "Phase": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "ready",
+              "producing",
+              "production_verified",
+              "preparing_tutorial",
+              "rehearsing",
+              "recording",
+              "package_review",
+              "exported"
+            ]
+          },
+          "StageState": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "running",
+              "paused",
+              "blocked",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "Artifact": {
+            "type": "object",
+            "properties": {
+              "artifact_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "screenshot",
+                  "snapshot",
+                  "raw_video",
+                  "tutorial_video",
+                  "manifest",
+                  "initial_project",
+                  "final_project",
+                  "work_record"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "ready",
+                  "invalid"
+                ]
+              },
+              "media_type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "size_bytes": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sha256": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Hash"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "resource_id": {
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "required": [
+              "artifact_id",
+              "role",
+              "status",
+              "media_type",
+              "size_bytes",
+              "sha256",
+              "resource_id"
+            ],
+            "additionalProperties": false
+          },
+          "Hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "Report": {
+            "type": "object",
+            "properties": {
+              "report_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "engineering",
+                  "method",
+                  "visibility",
+                  "media",
+                  "review"
+                ]
+              },
+              "rule_revision": {
+                "$ref": "#/$defs/PositiveRevision"
+              },
+              "plan_revision": {
+                "$ref": "#/$defs/PositiveRevision"
+              },
+              "run_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "attempt_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "state": {
+                "$ref": "#/$defs/CheckState"
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "report_id",
+              "category",
+              "rule_revision",
+              "plan_revision",
+              "run_id",
+              "attempt_id",
+              "state",
+              "issues",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "CheckState": {
+            "type": "string",
+            "enum": [
+              "not_evaluated",
+              "pass",
+              "fail",
+              "unknown",
+              "needs_review"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "get_evidence",
+      "description": "教学案例平台：get_evidence；权限和业务语义由本地执行端校验。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "task_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "evidence_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id",
+          "task_id",
+          "limit"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "evidence_id"
+            ]
+          },
+          {
+            "required": [
+              "cursor"
+            ]
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "ok"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/Observation"
+                    },
+                    "minItems": 0,
+                    "maxItems": 200
+                  },
+                  "next_cursor": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "has_more": {
+                    "type": "boolean"
+                  },
+                  "gap": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "items",
+                  "next_cursor",
+                  "has_more",
+                  "gap"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "Observation": {
+            "type": "object",
+            "properties": {
+              "event_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "stream_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "source_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "source_sequence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "session_generation": {
+                "$ref": "#/$defs/PositiveRevision"
+              },
+              "received_sequence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "captured_at_ms": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "received_at_ms": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "payload_schema": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "payload": {
+                "type": "object"
+              },
+              "event_kind": {
+                "type": "string",
+                "enum": [
+                  "action",
+                  "state",
+                  "ui",
+                  "gap",
+                  "verification"
+                ]
+              },
+              "action_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "attempt_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "snapshot": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Snapshot"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "artifact_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "event_id",
+              "stream_id",
+              "source_id",
+              "source_sequence",
+              "session_generation",
+              "received_sequence",
+              "captured_at_ms",
+              "received_at_ms",
+              "payload_schema",
+              "payload",
+              "event_kind",
+              "action_id",
+              "attempt_id",
+              "snapshot",
+              "artifact_refs",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "Snapshot": {
+            "type": "object",
+            "properties": {
+              "snapshot_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "workspace_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "session_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "session_generation": {
+                "$ref": "#/$defs/PositiveRevision"
+              },
+              "state_version": {
+                "$ref": "#/$defs/Revision"
+              },
+              "consistent": {
+                "type": "boolean"
+              },
+              "started_monotonic_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "ended_monotonic_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "properties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Property"
+                },
+                "minItems": 0,
+                "maxItems": 1000
+              },
+              "gap": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "snapshot_id",
+              "workspace_id",
+              "session_id",
+              "session_generation",
+              "state_version",
+              "consistent",
+              "started_monotonic_ms",
+              "ended_monotonic_ms",
+              "properties",
+              "gap"
+            ],
+            "additionalProperties": false
+          },
+          "Property": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "value": {
+                "$ref": "#/$defs/PropertyValue"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false
+          },
+          "PropertyValue": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/Vector3"
+              }
+            ]
+          },
+          "Vector3": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000,
+              "maximum": 1000000
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      }
+    },
+    {
+      "name": "request_stop",
+      "description": "教学案例平台：request_stop；权限和业务语义由本地执行端校验。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "task_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "job_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "pause",
+              "cancel"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "idempotency_key": {
+            "$ref": "#/$defs/Id"
+          },
+          "expected_control_revision": {
+            "$ref": "#/$defs/Revision"
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id",
+          "task_id",
+          "kind",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "ok"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "stop_request_id": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "accepted": {
+                    "const": true
+                  },
+                  "stop_state": {
+                    "type": "string",
+                    "enum": [
+                      "requested",
+                      "stopped",
+                      "waiting_host",
+                      "unknown",
+                      "already_terminal"
+                    ]
+                  },
+                  "side_effect_state": {
+                    "type": "string",
+                    "enum": [
+                      "not_started",
+                      "absent",
+                      "present",
+                      "unknown"
+                    ]
+                  }
+                },
+                "required": [
+                  "stop_request_id",
+                  "accepted",
+                  "stop_state",
+                  "side_effect_state"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "name": "export_case",
+      "description": "教学案例平台：export_case；权限和业务语义由本地执行端校验。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "task_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "idempotency_key": {
+            "$ref": "#/$defs/Id"
+          },
+          "expected_control_revision": {
+            "$ref": "#/$defs/Revision"
+          },
+          "plan_revision": {
+            "$ref": "#/$defs/PositiveRevision"
+          },
+          "run_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "package_type": {
+            "type": "string",
+            "enum": [
+              "reviewed_tutorial",
+              "work_record"
+            ]
+          },
+          "output_resource_id": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id",
+          "task_id",
+          "idempotency_key",
+          "expected_control_revision",
+          "plan_revision",
+          "run_id",
+          "package_type",
+          "output_resource_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "accepted"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "job_id": {
+                    "$ref": "#/$defs/Id"
+                  }
+                },
+                "required": [
+                  "job_id"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "name": "list_templates",
+      "description": "列出结构化教学任务模板（只读，不触达任何软件）。",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "app_family": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "ok"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "templates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "template_id": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "goal": {
+                          "type": "string"
+                        },
+                        "step_count": {
+                          "type": "integer"
+                        },
+                        "actions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "budget": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "template_id",
+                        "version",
+                        "title",
+                        "goal",
+                        "step_count",
+                        "actions",
+                        "budget"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "total": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "templates",
+                  "total"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "Capability": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string",
+                "enum": [
+                  "unity.object.create_primitive",
+                  "unity.object.rename",
+                  "unity.transform.set",
+                  "unity.component.add",
+                  "unity.scene.save",
+                  "unity.scene.reopen",
+                  "unity.object.delete",
+                  "unity.hierarchy.reparent",
+                  "unity.material.set"
+                ]
+              },
+              "schema_revision": {
+                "$ref": "#/$defs/PositiveRevision"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "experimental",
+                  "unsupported"
+                ]
+              },
+              "modes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "production",
+                    "rehearsal",
+                    "recording"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 3
+              },
+              "native_write": {
+                "type": "boolean"
+              },
+              "state_read": {
+                "type": "boolean"
+              },
+              "gui_teaching": {
+                "type": "boolean"
+              },
+              "tested_profile_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 20
+              }
+            },
+            "required": [
+              "action_id",
+              "schema_revision",
+              "status",
+              "modes",
+              "native_write",
+              "state_read",
+              "gui_teaching",
+              "tested_profile_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "name": "run_recipe",
+      "description": "通过已配置的 GUI 执行器运行已校验的教学配方，并返回步骤与教学证据结论。",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "contract_version": {"const": "0.2"},
+          "request_id": {"$ref": "#/$defs/Id"},
+          "recipe_id": {"$ref": "#/$defs/Id"},
+          "run_id": {"$ref": "#/$defs/Id"}
+        },
+        "required": ["contract_version", "request_id", "recipe_id"],
+        "additionalProperties": false,
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {"const": "0.2"},
+              "request_id": {"$ref": "#/$defs/Id"},
+              "task_id": {"anyOf": [{"$ref": "#/$defs/Id"}, {"type": "null"}]},
+              "control_revision": {"anyOf": [{"$ref": "#/$defs/Revision"}, {"type": "null"}]},
+              "outcome": {"const": "error"},
+              "data": {"type": "null"},
+              "error": {"$ref": "#/$defs/Error"}
+            },
+            "required": ["contract_version", "request_id", "task_id", "control_revision", "outcome", "data", "error"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {"const": "0.2"},
+              "request_id": {"$ref": "#/$defs/Id"},
+              "task_id": {"anyOf": [{"$ref": "#/$defs/Id"}, {"type": "null"}]},
+              "control_revision": {"anyOf": [{"$ref": "#/$defs/Revision"}, {"type": "null"}]},
+              "outcome": {"const": "ok"},
+              "data": {
+                "type": "object",
+                "properties": {
+                  "recipe_id": {"type": "string"},
+                  "run_id": {"type": "string"},
+                  "status": {"type": "string", "enum": ["passed", "failed", "paused"]},
+                  "teaching_status": {"type": ["string", "null"]},
+                  "teaching_publishable": {"type": "boolean"},
+                  "steps": {"type": "array", "items": {"type": "object"}}
+                },
+                "required": ["recipe_id", "run_id", "status", "teaching_status", "teaching_publishable", "steps"],
+                "additionalProperties": true
+              },
+              "error": {"type": "null"}
+            },
+            "required": ["contract_version", "request_id", "task_id", "control_revision", "outcome", "data", "error"],
+            "additionalProperties": false
+          }
+        ],
+        "$defs": {
+          "Id": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"},
+          "Revision": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {"type": "string", "enum": ["INVALID_ARGUMENT", "UNSUPPORTED_CAPABILITY", "NOT_READY", "EVIDENCE_GAP"]},
+              "message": {"type": "string", "minLength": 1, "maxLength": 2048},
+              "side_effect_state": {"type": "string", "enum": ["not_started", "absent", "present", "unknown"]},
+              "retry_policy": {"type": "string", "enum": ["never", "read_retry", "reconcile_first", "after_fix"]},
+              "details": {"type": "array", "items": {"type": "object"}},
+              "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/Id"}}
+            },
+            "required": ["code", "message", "side_effect_state", "retry_policy", "details", "evidence_refs"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "name": "run_template",
+      "description": "按结构化模板逐步执行真实动作，并返回预算、干预与验收结论。",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2"
+          },
+          "request_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "template_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "run_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "model_claim": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "contract_version",
+          "request_id",
+          "template_id"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "error"
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.2"
+              },
+              "request_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "control_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Revision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "const": "ok"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "template_id": {
+                    "type": "string"
+                  },
+                  "run_id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "paused"
+                    ]
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "acceptance": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "budget": {
+                    "type": "object"
+                  },
+                  "interventions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "failed_attempts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "model_claim": {
+                    "type": "string"
+                  },
+                  "model_claim_used_for_verdict": {
+                    "type": "boolean"
+                  },
+                  "issues": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "required": [
+                  "template_id",
+                  "run_id",
+                  "status",
+                  "steps",
+                  "acceptance",
+                  "budget",
+                  "interventions",
+                  "failed_attempts"
+                ],
+                "additionalProperties": true
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contract_version",
+              "request_id",
+              "task_id",
+              "control_revision",
+              "outcome",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "Revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_ARGUMENT",
+                  "AUTH_REQUIRED",
+                  "SCOPE_DENIED",
+                  "CONTROL_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "PLAN_STALE",
+                  "LEASE_EXPIRED",
+                  "CURSOR_EXPIRED",
+                  "ARTIFACT_NOT_READY",
+                  "REVIEW_REQUIRED",
+                  "UNSUPPORTED_CAPABILITY",
+                  "VERSION_MISMATCH",
+                  "NOT_READY",
+                  "COMPILING",
+                  "IMPORTING",
+                  "TARGET_MISSING",
+                  "TARGET_AMBIGUOUS",
+                  "PRECONDITION_FAILED",
+                  "FOCUS_LOST",
+                  "UNEXPECTED_DIALOG",
+                  "TIMEOUT_UNKNOWN",
+                  "DISCONNECTED",
+                  "RECORDING_FAILED",
+                  "EVIDENCE_GAP"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "side_effect_state": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "absent",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "retry_policy": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "read_retry",
+                  "reconcile_first",
+                  "after_fix"
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 200
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "side_effect_state",
+              "retry_policy",
+              "details",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          "Issue": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Id"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "PositiveRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "Capability": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string",
+                "enum": [
+                  "unity.object.create_primitive",
+                  "unity.object.rename",
+                  "unity.transform.set",
+                  "unity.component.add",
+                  "unity.scene.save",
+                  "unity.scene.reopen",
+                  "unity.object.delete",
+                  "unity.hierarchy.reparent",
+                  "unity.material.set"
+                ]
+              },
+              "schema_revision": {
+                "$ref": "#/$defs/PositiveRevision"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "experimental",
+                  "unsupported"
+                ]
+              },
+              "modes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "production",
+                    "rehearsal",
+                    "recording"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 3
+              },
+              "native_write": {
+                "type": "boolean"
+              },
+              "state_read": {
+                "type": "boolean"
+              },
+              "gui_teaching": {
+                "type": "boolean"
+              },
+              "tested_profile_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "minItems": 0,
+                "maxItems": 20
+              }
+            },
+            "required": [
+              "action_id",
+              "schema_revision",
+              "status",
+              "modes",
+              "native_write",
+              "state_read",
+              "gui_teaching",
+              "tested_profile_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

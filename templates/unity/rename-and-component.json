@@ -1,0 +1,120 @@
+{
+  "template_id": "unity.rename_and_component.v1",
+  "version": 1,
+  "app_family": "unity",
+  "title": "给新建方块加刚体并调整位置",
+  "goal": "创建一个方块，重命名为 TplBody，添加 Rigidbody，移动到指定位置并保存场景。",
+  "constraints": [
+    "只在隔离副本工程内执行",
+    "组件只允许 Rigidbody / BoxCollider / SphereCollider",
+    "位置分量绝对值不超过 10"
+  ],
+  "resources": {
+    "scene": "Assets/Scenes/SampleScene.unity"
+  },
+  "teaching": {
+    "recipe": "recipe-transform-v1",
+    "must_use": [
+      "unity.object.create_primitive",
+      "unity.object.rename",
+      "unity.transform.set",
+      "unity.component.add",
+      "unity.scene.save"
+    ],
+    "forbidden_alternatives": [
+      "unity.scene.reopen"
+    ],
+    "notes": "演示「命名—加组件—定位—保存」，不得用重开场景绕过保存。"
+  },
+  "acceptance": [
+    {
+      "kind": "objects_present",
+      "objects": [
+        "TplBody"
+      ]
+    },
+    {
+      "kind": "position",
+      "name": "TplBody",
+      "position": [
+        2.0,
+        1.0,
+        -1.0
+      ],
+      "tolerance": 0.01
+    },
+    {
+      "kind": "scene_saved"
+    }
+  ],
+  "budget": {
+    "max_steps": 6,
+    "max_tool_calls": 30,
+    "max_retries": 1,
+    "max_seconds": 90
+  },
+  "steps": [
+    {
+      "step_id": "create",
+      "action": "unity.object.create_primitive",
+      "target": null,
+      "parameters": {
+        "primitive": "cube",
+        "name": "TplDraft",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "step_id": "rename",
+      "action": "unity.object.rename",
+      "target": "TplDraft",
+      "parameters": {
+        "name": "TplBody"
+      },
+      "depends_on": [
+        "create"
+      ]
+    },
+    {
+      "step_id": "component",
+      "action": "unity.component.add",
+      "target": "TplBody",
+      "parameters": {
+        "component_type": "Rigidbody"
+      },
+      "depends_on": [
+        "rename"
+      ]
+    },
+    {
+      "step_id": "move",
+      "action": "unity.transform.set",
+      "target": "TplBody",
+      "parameters": {
+        "position": [
+          2.0,
+          1.0,
+          -1.0
+        ]
+      },
+      "depends_on": [
+        "component"
+      ]
+    },
+    {
+      "step_id": "save",
+      "action": "unity.scene.save",
+      "target": null,
+      "parameters": {
+        "scene_path": "Assets/Scenes/SampleScene.unity"
+      },
+      "depends_on": [
+        "move"
+      ]
+    }
+  ]
+}

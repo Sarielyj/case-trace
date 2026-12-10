@@ -1,0 +1,36 @@
+{
+  "template_id": "unity.failure_probe.v1",
+  "version": 1,
+  "app_family": "unity",
+  "title": "失败记录探针（负向夹具）",
+  "goal": "对一个不存在的对象执行重命名，确认失败被记录而不是被当成成功。",
+  "constraints": [
+    "该模板是负向夹具，用于证明失败尝试会被记录；正常样例见另外三份模板。",
+    "只允许一次尝试：不得为了通过而重试或替换目标。"
+  ],
+  "resources": {
+    "scene": "Assets/Scenes/SampleScene.unity"
+  },
+  "acceptance": [
+    {
+      "kind": "objects_present",
+      "objects": ["TplMissingTargetRenamed"]
+    }
+  ],
+  "budget": {
+    "max_steps": 1,
+    "max_tool_calls": 8,
+    "max_retries": 0,
+    "max_seconds": 60
+  },
+  "steps": [
+    {
+      "step_id": "rename-missing",
+      "action": "unity.object.rename",
+      "target": "TplMissingTarget",
+      "parameters": {
+        "name": "TplMissingTargetRenamed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-teaching-platform"
+version = "0.1.0"
+description = "Software-neutral framework for validated AI teaching workflows"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "anyio>=4.9,<5",
+  "fastapi>=0.120,<1",
+  "jsonschema>=4.26,<5",
+  "mcp==1.30.0",
+  "pydantic>=2.13,<3",
+  "uvicorn[standard]>=0.35,<1",
+]
+
+[project.optional-dependencies]
+# 真实界面执行（截图 + OCR 读回）需要；不装也能跑全部单元测试，只是读回报
+# READBACK_OCR_UNAVAILABLE / GUI_LIBRARY_MISSING，不会降级成 API 读值。
+gui = [
+  "mss>=10.0,<11",
+  "pillow>=11,<14",
+  "pyautogui>=0.9.54,<1",
+  "pytesseract>=0.3.13,<1",
+]
+
+[project.scripts]
+ai-teaching-platform-mcp = "teaching_platform.agent.mcp_server:main"
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28,<1",
+  "pyinstaller>=6.0,<7",
+  "pytest>=9.2,<10",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/teaching_platform"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
